@@ -80,6 +80,14 @@ sub process_synteny
     ##my @cmd = ("fam_to_graph.py", "--ksize", $params_to_app->{ksize}, "--diversity", $params_to_app->{diversity},\
     
     my @cmd = ("panaconda", "--ksize", $params_to_app->{ksize}, "--diversity", $params_to_app->{diversity}, "--alpha", $params_to_app->{alpha}, "--layout", "--context", $params_to_app->{context}, "--output", "$work_dir/ps_graph.gexf", "--gfa", "$work_dir/ps_graph.gfa");
+    if (defined $params_to_app->{layout_mode} && $params_to_app->{layout_mode} ne "")
+    {
+	my $lmode = $params_to_app->{layout_mode};
+	if ($lmode eq "classic" || $lmode eq "decoupled")
+	{
+	    push @cmd, ("--layout_mode", $lmode);
+	}
+    }
     if (defined $params_to_app->{min} && $params_to_app->{min} ne "")
     {
 	push @cmd, ("--min", $params_to_app->{min});
