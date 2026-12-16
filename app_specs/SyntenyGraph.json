@@ -4,6 +4,7 @@
   "id": "SyntenyGraph",
   "description": "Computes a synteny graph",
   "default_memory": "10G",
+  "default_cpu": 4,
   "parameters": [
     {
       "required": 1,
